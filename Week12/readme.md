@@ -1,4 +1,4 @@
-# JOBSHEET - PERULANGAN 1
+# JOBSHEET 9 - Array 1 Dimensi
 
 **Identitas Mahasiswa:**
 
@@ -135,20 +135,123 @@ terendah dengan benar.
 1. [SearchNilai03](./SearchNilai03.java)
 2. [SortNilai03](./SortNilai03.java)
 
+#### 2.4.2 Output  
+
+1. ![Output](./Screenshot%202026-12-15%20180535.png)
+2. ![Output](./Screenshot%202026-12-15%20180340.png)
+
+#### 2.4.3 Pertanyaan
+1. Jelaskan maksud dari statement break; pada kode program Bagian A di atas!  
+break; menghentikan perulangan for seketika begitu nilai yang dicari (key) ditemukan. Setelah break, program langsung keluar dari loop dan lanjut ke perintah sesudahnya, jadi elemen sisa tidak perlu diperiksa lagi. Ini membuat pencarian lebih efisien. Tanpa break, loop tetap berjalan sampai elemen terakhir, dan jika ada nilai kembar, pesan "ditemukan" akan tercetak lebih dari sekali.  
+2. Modifikasi kode program Bagian A sehingga program dapat menerima input berupa banyaknya
+elemen array nilai, isi array, dan sebuah nilai (key) yang ingin dicari dari pengguna, lalu mencetak
+indeks posisi elemen dari nilai (key) tersebut.  
+```java
+import java.util.Scanner;
+
+public class SearchNilaiNoAbsen {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] nilai = {78, 65, 90, 55, 88, 72};
+        boolean ditemukan = false;
+
+        System.out.print("Masukkan nilai yang dicari: ");
+        int key = sc.nextInt();
+
+        for (int i = 0; i < nilai.length; i++) {
+            if (nilai[i] == key) {
+                System.out.println("Nilai " + key + " ditemukan pada indeks ke-" + i);
+                ditemukan = true;
+                break;
+            }
+        }
+        if (!ditemukan) {
+            System.out.println("Nilai " + key + " tidak ditemukan.");
+        }
+        sc.close();
+    }
+}
+```
+3. Modifikasi program Bagian A agar menampilkan pesan "Nilai yang dicari tidak ditemukan" dengan
+format pesan yang lebih informatif apabila nilai yang dicari (key) tidak ada di dalam array.
+```java
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class SearchNilaiNoAbsen {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] nilai = {78, 65, 90, 55, 88, 72};
+        boolean ditemukan = false;
+
+        System.out.print("Masukkan nilai yang dicari: ");
+        int key = sc.nextInt();
+
+        for (int i = 0; i < nilai.length; i++) {
+            if (nilai[i] == key) {
+                System.out.println("Nilai " + key + " ditemukan pada indeks ke-" + i);
+                ditemukan = true;
+                break;
+            }
+        }
+
+        if (!ditemukan) {
+            System.out.println("Nilai yang dicari tidak ditemukan.");
+            System.out.println("Nilai " + key + " tidak ada di dalam array.");
+            System.out.println("Jumlah elemen yang diperiksa : " + nilai.length);
+            System.out.println("Isi array                    : " + Arrays.toString(nilai));
+        }
+        sc.close();
+    }
+}
+```
+4. Jelaskan langkah demi langkah cara kerja algoritma bubble sort pada Bagian B menggunakan data
+ujicoba yang tersedia!
+Bubble sort membandingkan dua elemen bersebelahan dan menukarnya jika kiri lebih besar dari kanan. Elemen terbesar "menggelembung" ke ujung kanan di setiap putaran.  
+
+Putaran 1: 78>65 tukar → 65,78,90,55,88,72; 78<90 tetap; 90>55 tukar → 65,78,55,90,88,72; 90>88 tukar → 65,78,55,88,90,72; 90>72 tukar → 65,78,55,88,72,90. Nilai 90 sudah di posisi akhir.  
+Putaran 2: 65<78 tetap; 78>55 tukar; 78<88 tetap; 88>72 tukar → 65,55,78,72,88,90.  
+Putaran 3: 65>55 tukar; 65<78 tetap; 78>72 tukar → 55,65,72,78,88,90.  
+Putaran 4 dan 5: tidak ada pertukaran lagi, array sudah terurut.  
+
+5. Modifikasi program Bagian B agar mengurutkan array dari nilai terbesar ke terkecil (descending),
+bukan dari terkecil ke terbesar.
+```java
+import java.util.Arrays;
+
+public class SortNilaiNoAbsen {
+    public static void main(String[] args) {
+        int[] nilai = {78, 65, 90, 55, 88, 72};
+        for (int i = 0; i < nilai.length - 1; i++) {
+            for (int j = 0; j < nilai.length - 1 - i; j++) {
+                if (nilai[j] < nilai[j + 1]) {  
+                    int temp = nilai[j];
+                    nilai[j] = nilai[j + 1];
+                    nilai[j + 1] = temp;
+                }
+            }
+        }
+        System.out.println(Arrays.toString(nilai));
+    }
+}
+```
+
 ## 3: TUGAS
 
 ### 3.1 Tugas 1 — Pengelolaan Nilai Mahasiswa
 
 #### 3.1.1. Kode Program
 
-[Tugas103](./Tugas103.java)
+[Tugas110](./Tugas110.java)
 
 #### 3.1.2. Hasil Running
+![Hasil](./Screenshot%202026-12-15%20175742.png)
 
 ### 3.2 Tugas 2 — Aplikasi Pemesanan Kafe Kampus
 
 #### 3.2.1. Kode Program
 
-[Tugas203](./Tugas203.java)
+[Tugas210](./tugas210.java)
 
 #### 3.2.2. Hasil Running
+![Hasil](./Screenshot%202026-12-15%20183354.png)
