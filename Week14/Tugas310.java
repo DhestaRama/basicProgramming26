@@ -65,7 +65,7 @@ public class Tugas310 {
             }
         }
         return idxTersibuk;
-    }
+    } 
 
     static void pendapatan(int[][] data, String[] layanan, int[] tarif) {
         int totalPendapatan = 0;
